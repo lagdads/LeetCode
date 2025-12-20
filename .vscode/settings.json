@@ -1,0 +1,13 @@
+{
+    "github.copilot.enable": {
+        "*": false
+    },
+    "C_Cpp.autocompleteAddParentheses": false,
+    "C_Cpp.codeAnalysis.exclude": {
+        "*":false
+    },
+    "workbench.editor.openSideBySideDirection": "left",
+    "workbench.editor.openPositioning": "left",
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.enablePreviewFromQuickOpen": false
+}
