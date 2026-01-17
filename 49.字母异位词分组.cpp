@@ -61,7 +61,7 @@
  *
  */
 
-// @lc code=start
+
 #include <iostream>
 #include <vector>
 #include <map>
@@ -76,6 +76,9 @@
 
 using namespace std;
 
+
+
+// @lc code=start
 class Solution
 {
 
@@ -86,7 +89,7 @@ public:
         unordered_map<string, vector<string>> dic;
         for (string str : strs)
         {
-            // 拷贝赋值
+            // 拷贝
             string sorted_str = str;
             std::sort(sorted_str.begin(), sorted_str.end());
             if (dic.contains(sorted_str))

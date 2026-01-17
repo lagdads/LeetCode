@@ -65,12 +65,14 @@
 #include <map>
 using namespace std;
 
+
+// 遍历所有数字，使用字典储存与目标值的差。
 class Solution
 {
 public:
     vector<int> twoSum(vector<int> &nums, int target)
     {
-        map<int, int> dic{};
+        unordered_map<int, int> dic{};
         for (int i = 0; i < nums.size(); i++)
         {
             int x = nums[i];

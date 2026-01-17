@@ -71,17 +71,19 @@ using namespace std;
 class Solution
 {
 public:
+    // 滑动窗口加入字符，使用set来储存目前滑动窗口内的字符
     int lengthOfLongestSubstring(string s)
     {
-        int result = 1, n = s.length();
-        int left = 0;
-        int right = 1;
+        int result = 1, n = s.length(), left = 0, right = 1;
         std::unordered_set<char> Set;
+        // 如果是空字符串直接返回
         if (s.empty())
             return 0;
         Set.insert(s[0]);
+        // 遍历整个列表
         while (right < n)
         {
+            // 一直添加直到出现重复
             while (right < n && !Set.contains(s[right]))
             {
                 Set.insert(s[right]);
@@ -89,6 +91,7 @@ public:
                 right++;
             }
 
+            // 删除直到没有重复
             while (right < n && Set.contains(s[right]))
             {
                 Set.erase(s[left]);

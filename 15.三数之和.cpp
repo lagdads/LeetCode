@@ -80,13 +80,15 @@ using namespace std;
 class Solution
 {
 public:
-    // 排序后使用双指针寻找区间
+    // 排序后使用双指针寻找区间:遍历第一个数，通过双指针寻找第二个第三个
     vector<vector<int>> threeSum(vector<int> &nums)
     {
         int n = nums.size();
         // 对数组进行排序
         std::sort(nums.begin(), nums.end());
         vector<vector<int>> ans;
+
+
         for (int i = 0; i < n - 2; i++)
         {
             if (i > 0 && nums[i] == nums[i - 1])

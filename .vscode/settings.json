@@ -2,12 +2,16 @@
     "github.copilot.enable": {
         "*": false
     },
-    "C_Cpp.autocompleteAddParentheses": false,
+    "C_Cpp.autocompleteAddParentheses": true,
     "C_Cpp.codeAnalysis.exclude": {
-        "*":false
+        "*":true
     },
     "workbench.editor.openSideBySideDirection": "left",
     "workbench.editor.openPositioning": "left",
     "workbench.editor.enablePreview": false,
-    "workbench.editor.enablePreviewFromQuickOpen": false
+    "workbench.editor.enablePreviewFromQuickOpen": false,
+    "C_Cpp.inlayHints.parameterNames.enabled": true,
+    "C_Cpp.inlayHints.autoDeclarationTypes.showOnLeft": true,
+    "C_Cpp.inlayHints.autoDeclarationTypes.enabled": true,
+    "C_Cpp.clang_format_sortIncludes": true
 }

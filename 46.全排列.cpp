@@ -82,14 +82,17 @@ struct TreeNode
     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
 };
 // @lc code=start
+
 class Solution
 {
     vector<vector<int>> result;
     vector<int> curr;
 
 public:
+    // 回溯算法，使用used来记录哪些已经被使用
     void backtracking(const vector<int> &nums, vector<bool> &used)
     {
+        
         if (curr.size() == nums.size())
         {
             result.push_back(curr);
@@ -100,15 +103,17 @@ public:
         {
             if (!used[i])
             {
+                
                 curr.push_back(nums[i]);
                 used[i] = true;
                 backtracking(nums, used);
+                // 回溯调用
                 used[i] = false;
                 curr.pop_back();
             }
         }
     }
-
+、
     vector<vector<int>> permute(vector<int> &nums)
     {
         vector<bool> used(nums.size(), 0);

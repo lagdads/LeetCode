@@ -69,6 +69,7 @@ using namespace std;
 class Solution
 {
 public:
+    // 容器盛水数量取决于两边最短的一根，遍历并获取较短的那一根，直到两根线重合
     int maxArea(vector<int> &height)
     {
         long left = 0;

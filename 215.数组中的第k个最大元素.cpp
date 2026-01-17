@@ -80,6 +80,8 @@ struct TreeNode
 // @lc code=start
 class Solution
 {
+
+    
 public:
     int findKthLargest(vector<int> &nums, int k)
     {
@@ -88,7 +90,9 @@ public:
         {
             return a > b;
         };
-        priority_queue<int, vector<int>, decltype(min)> pq_min;
+        priority_queue<int, vector<int>, [](int a, int b)
+        {
+            return a > b;}> pq_min;
         for (auto num : nums)
         {
             if (pq_min.size() >= k)

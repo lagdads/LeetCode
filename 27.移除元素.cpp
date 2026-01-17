@@ -75,7 +75,7 @@
  *
  */
 
-// @lc code=start
+
 #include <iostream>
 #include <vector>
 #include <map>
@@ -90,30 +90,26 @@
 
 using namespace std;
 
-struct ListNode
-{
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
-};
 
-struct TreeNode
-{
-    int val;
-    TreeNode *left;
-    TreeNode *right;
-    TreeNode() : val(0), left(nullptr), right(nullptr) {}
-    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
-};
+// @lc code=start
 
 class Solution
 {
 public:
+    // 快慢指针，若重复则跳过，不重复则和之前交换
     int removeElement(vector<int> &nums, int val)
     {
+        int slow = 0, fast = 0;
+        int n = nums.size();
+        for (fast = 0 ; fast < n; fast ++){
+            if (nums[fast] == val){
+                continue;
+            }
+            nums[slow] = nums[fast];
+            slow ++;
+        }
+        return slow;
+
     }
 };
 // @lc code=end

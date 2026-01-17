@@ -97,6 +97,7 @@ using namespace std;
 class Solution
 {
 public:
+    // 使用递归完成
     ListNode *mergeTwoLists(ListNode *list1, ListNode *list2)
     {
 
