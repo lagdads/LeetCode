@@ -64,7 +64,7 @@ using namespace std;
 class Solution
 {
 public:
-    int trap(vector<int> &height)
+    int trap(const vector<int> &height)
     {
         int n = height.size();
         // 计算左右当前最高

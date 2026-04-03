@@ -13,7 +13,8 @@
  * Total Submissions: 2.2M
  * Testcase Example:  '[3,9,20,null,null,15,7]'
  *
- * 给你二叉树的根节点 root ，返回其节点值的 层序遍历 。 （即逐层地，从左到右访问所有节点）。
+ * 给你二叉树的根节点 root ，返回其节点值的 层序遍历 。
+ * （即逐层地，从左到右访问所有节点）。
  *
  *
  *
@@ -48,37 +49,42 @@
  *
  *
  */
-#include <iostream>
-#include <vector>
-#include <map>
-#include <unordered_map>
-#include <set>
-#include <unordered_set>
-#include <queue>
-#include <stack>
 #include <algorithm>
-#include <string>
 #include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 using namespace std;
 
-struct ListNode
-{
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
+struct ListNode {
+	int val;
+	ListNode* next;
+	ListNode() : val(0), next(nullptr) {
+	}
+	ListNode(int x) : val(x), next(nullptr) {
+	}
+	ListNode(int x, ListNode* next) : val(x), next(next) {
+	}
 };
 
-struct TreeNode
-{
-    int val;
-    TreeNode *left;
-    TreeNode *right;
-    TreeNode() : val(0), left(nullptr), right(nullptr) {}
-    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+struct TreeNode {
+	int val;
+	TreeNode* left;
+	TreeNode* right;
+	TreeNode() : val(0), left(nullptr), right(nullptr) {
+	}
+	TreeNode(int x) : val(x), left(nullptr), right(nullptr) {
+	}
+	TreeNode(int x, TreeNode* left, TreeNode* right)
+		: val(x), left(left), right(right) {
+	}
 };
 // @lc code=start
 /**
@@ -89,51 +95,47 @@ struct TreeNode
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
+ * right(right) {}
  * };
  */
-class Solution
-{
-public:
-    // 使用队列进行bfs查询
-    vector<vector<int>> levelOrder(TreeNode *root)
-    {
-        // 最终输出的答案
-        vector<vector<int>> ans;
-        // 这一层的所有节点
-        queue<TreeNode *> curr;
-        // 下一层的所有节点
-        queue<TreeNode *> next;
+class Solution {
+   public:
+	// 使用队列进行bfs查询
+	vector<vector<int>> levelOrder(TreeNode* root) {
+		// 最终输出的答案
+		vector<vector<int>> ans;
+		// 这一层的所有节点
+		queue<TreeNode*> curr;
+		// 下一层的所有节点
+		queue<TreeNode*> next;
 
-        next.push(root);
+		next.push(root);
+		next.emplace(root);
+		
+		// 下一层没有节点时停止
+		while (!next.empty()) {
+			// 将下一层放入该层待遍历节点，创建新的下一层节点
+			curr = std::move(next);
+			next = {};
 
-        // 下一层没有节点时停止
-        while (!next.empty())
-        {
-            // 将下一层放入该层待遍历节点，创建新的下一层节点
-            curr = move(next);
-            next = {};
+			vector<int> tmp;
 
-            vector<int> tmp;
+			// 遍历这一层所有节点
+			while (!curr.empty()) {
+				// 如果不为空则输出内容，并且将左右分别加入队列
+				if (curr.front()) {
+					tmp.push_back(curr.front()->val);
+					next.push(curr.front()->left);
+					next.push(curr.front()->right);
+				}
+				curr.pop();
+			}
 
-            // 遍历这一层所有节点
-            while (!curr.empty())
-            {
-                // 如果不为空则输出内容，并且将左右分别加入队列
-                if (curr.front())
-                {
-                    tmp.push_back(curr.front()->val);
-                    next.push(curr.front()->left);
-                    next.push(curr.front()->right);
-                }
-                curr.pop();
-            }
-
-            // 如果这一层有内容则插入进答案中
-            if (!tmp.empty())
-                ans.push_back(tmp);
-        }
-        return ans;
-    }
+			// 如果这一层有内容则插入进答案中
+			if (!tmp.empty()) ans.push_back(tmp);
+		}
+		return ans;
+	}
 };
 // @lc code=end

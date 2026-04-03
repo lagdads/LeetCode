@@ -13,7 +13,8 @@
  * Total Submissions: 1.9M
  * Testcase Example:  '[1,2,3]'
  *
- * 给定一个不含重复数字的数组 nums ，返回其 所有可能的全排列 。你可以 按任意顺序 返回答案。
+ * 给定一个不含重复数字的数组 nums ，返回其 所有可能的全排列 。你可以 按任意顺序
+ * 返回答案。
  *
  *
  *
@@ -49,76 +50,77 @@
  *
  *
  */
-#include <iostream>
-#include <vector>
-#include <map>
-#include <unordered_map>
-#include <set>
-#include <unordered_set>
-#include <queue>
-#include <stack>
 #include <algorithm>
-#include <string>
 #include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <ranges>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 using namespace std;
 
-struct ListNode
-{
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
+struct ListNode {
+  int val;
+  ListNode *next;
+  ListNode() : val(0), next(nullptr) {
+  }
+  ListNode(int x) : val(x), next(nullptr) {
+  }
+  ListNode(int x, ListNode *next) : val(x), next(next) {
+  }
 };
 
-struct TreeNode
-{
-    int val;
-    TreeNode *left;
-    TreeNode *right;
-    TreeNode() : val(0), left(nullptr), right(nullptr) {}
-    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+struct TreeNode {
+  int val;
+  TreeNode *left;
+  TreeNode *right;
+  TreeNode() : val(0), left(nullptr), right(nullptr) {
+  }
+  TreeNode(int x) : val(x), left(nullptr), right(nullptr) {
+  }
+  TreeNode(int x, TreeNode *left, TreeNode *right)
+      : val(x), left(left), right(right) {
+  }
 };
 // @lc code=start
 
-class Solution
-{
-    vector<vector<int>> result;
-    vector<int> curr;
+class Solution {
+  vector<vector<int>> result;
+  vector<int> curr;
 
 public:
-    // 回溯算法，使用used来记录哪些已经被使用
-    void backtracking(const vector<int> &nums, vector<bool> &used)
-    {
-        
-        if (curr.size() == nums.size())
-        {
-            result.push_back(curr);
-            return;
-        }
+  // 回溯算法，使用used来记录哪些已经被使用
+  void backtracking(const vector<int> &nums, vector<bool> &used) {
 
-        for (int i = 0; i < nums.size(); i++)
-        {
-            if (!used[i])
-            {
-                
-                curr.push_back(nums[i]);
-                used[i] = true;
-                backtracking(nums, used);
-                // 回溯调用
-                used[i] = false;
-                curr.pop_back();
-            }
-        }
+    if (curr.size() == nums.size()) {
+      result.push_back(curr);
+      return;
     }
-、
-    vector<vector<int>> permute(vector<int> &nums)
-    {
-        vector<bool> used(nums.size(), 0);
+	
+
+    for (int i = 0; i < nums.size(); i++) {
+      if (!used[i]) {
+
+        curr.push_back(nums[i]);
+        used[i] = true;
         backtracking(nums, used);
-        return result;
+        // 回溯调用
+        used[i] = false;
+        curr.pop_back();
+      }
     }
+  }
+
+  vector<vector<int>> permute(vector<int> &nums) {
+    vector<bool> used(nums.size(), 0);
+    backtracking(nums, used);
+    return result;
+  }
 };
 // @lc code=end

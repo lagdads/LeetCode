@@ -44,17 +44,17 @@
  *
  *
  */
-#include <iostream>
-#include <vector>
-#include <map>
-#include <unordered_map>
-#include <set>
-#include <unordered_set>
-#include <queue>
-#include <stack>
 #include <algorithm>
-#include <string>
 #include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 using namespace std;
 
@@ -83,13 +83,13 @@ public:
     int subarraySum(vector<int> &nums, int k)
     {
         int left, right, sum;
-        map<int, int> dic = {{0, 1}};
+        unordered_map<int, int> dic = {{0, 1}};
         int count = 0;
         int pre = 0;
         for (int num : nums)
         {
             pre += num;
-            if (dic.contains(pre - k))
+            if (dic.find(pre - k) != dic.end())
             {
                 count += dic[pre - k];
             }

@@ -75,21 +75,19 @@
  *
  */
 
-
-#include <iostream>
-#include <vector>
-#include <map>
-#include <unordered_map>
-#include <set>
-#include <unordered_set>
-#include <queue>
-#include <stack>
 #include <algorithm>
-#include <string>
 #include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 using namespace std;
-
 
 // @lc code=start
 
@@ -101,15 +99,16 @@ public:
     {
         int slow = 0, fast = 0;
         int n = nums.size();
-        for (fast = 0 ; fast < n; fast ++){
-            if (nums[fast] == val){
+        for (fast = 0; fast < n; fast++)
+        {
+            if (nums[fast] == val)
+            {
                 continue;
             }
             nums[slow] = nums[fast];
-            slow ++;
+            slow++;
         }
         return slow;
-
     }
 };
 // @lc code=end

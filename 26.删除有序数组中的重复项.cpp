@@ -103,6 +103,7 @@ struct TreeNode
 class Solution
 {
 public:
+	// 双指针
     int removeDuplicates(vector<int> &nums)
     {
         int n = nums.size(), left = 1, right = 0;

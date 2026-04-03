@@ -90,7 +90,7 @@ struct TreeNode
 class Solution
 {
 public:
-    vector<int> maxSlidingWindow(vector<int> &nums, int k)
+    vector<int> maxSlidingWindow(const vector<int>& nums, int k)
     {
         int maximum, curr, left;
         // 双端序列，可对两边同时出对入队
@@ -104,7 +104,7 @@ public:
             {
                 q.pop_back();
             }
-            // 把新元素放入
+            // 把新元素放入m
             q.push_back(i);
 
             // 如果开头已经出滑动窗口，移除开头

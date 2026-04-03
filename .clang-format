@@ -1,0 +1,6 @@
+BasedOnStyle: Google
+# 关键配置：禁止将短函数压成一行
+AllowShortFunctionsOnASingleLine: None
+UseTab: Always
+IndentWidth: 4
+TabWidth: 4

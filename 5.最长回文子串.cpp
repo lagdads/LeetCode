@@ -42,76 +42,68 @@
  *
  *
  */
-#include <iostream>
-#include <vector>
-#include <map>
-#include <unordered_map>
-#include <set>
-#include <unordered_set>
-#include <queue>
-#include <stack>
 #include <algorithm>
-#include <string>
 #include <cmath>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
 
 using namespace std;
 
-struct ListNode
-{
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {}
+struct ListNode {
+  int val;
+  ListNode *next;
+  ListNode() : val(0), next(nullptr) {}
+  ListNode(int x) : val(x), next(nullptr) {}
+  ListNode(int x, ListNode *next) : val(x), next(next) {}
 };
 
-struct TreeNode
-{
-    int val;
-    TreeNode *left;
-    TreeNode *right;
-    TreeNode() : val(0), left(nullptr), right(nullptr) {}
-    TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
-    TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+struct TreeNode {
+  int val;
+  TreeNode *left;
+  TreeNode *right;
+  TreeNode() : val(0), left(nullptr), right(nullptr) {}
+  TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+  TreeNode(int x, TreeNode *left, TreeNode *right)
+      : val(x), left(left), right(right) {}
 };
 // @lc code=start
-class Solution
-{
+class Solution {
 public:
+  // 使用中心点扩散方法：遍历所有节点，将每个节点座位中间尝试扩散。
+  string longestPalindrome(string s) {
+    int n = s.size();
+    if (n <= 1)
+      return s;
 
-    // 使用中心点扩散方法：遍历所有节点，将每个节点座位中间尝试扩散。
-    string longestPalindrome(string s)
-    {
-        int n = s.size();
-        if (n <= 1)
-            return s;
-        
-        int left = 0, right = 0; 
-        // 记录最佳回文的左右端点
-        auto expand = [const &](int l, int r)
-        {
-            while (l >= 0 && r < n && s[l] == s[r])
-            {
-                l--;
-                r++;
-            }
-            l++;
-            r--; // 回退到合法匹配区间
-            if (r - l > right - left)
-            {
-                left = l;
-                right = r;
-            }
-        };
+    int left = 0, right = 0;
+    // 记录最佳回文的左右端点
+    auto expand = [&](int l, int r) {
+      while (l >= 0 && r < n && s[l] == s[r]) {
+        l--;
+        r++;
+      }
+      l++;
+      r--; // 回退到合法匹配区间
+      if (r - l > right - left) {
+        left = l;
+        right = r;
+      }
+    };
 
-        for (int i = 0; i < n; i++)
-        {
-            // 奇数长度中心
-            expand(i, i);
-            // 偶数长度中心
-            expand(i, i + 1);
-        }
-        return s.substr(left, right - left + 1);
+    for (int i = 0; i < n; i++) {
+      // 奇数长度中心
+      expand(i, i);
+      // 偶数长度中心
+      expand(i, i + 1);
     }
+    return s.substr(left, right - left + 1);
+  }
 };
 // @lc code=end
