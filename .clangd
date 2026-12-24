@@ -1,0 +1,16 @@
+CompileFlags:
+  Add:
+    - -std=c++23
+    - -Wall
+    - -Wextra
+    - -Wno-unused-variable
+    - -Wno-unused-parameter
+    - -Wno-sign-compare
+
+Diagnostics:
+  UnusedIncludes: None
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
