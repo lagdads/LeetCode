@@ -1,56 +1,19 @@
 /*
  * @lc app=leetcode.cn id=94 lang=cpp
- *
- * [94] 二叉树的中序遍历
- *
+ * [94] 二叉树的中序遍历 (Easy)
  * https://leetcode.cn/problems/binary-tree-inorder-traversal/description/
  *
- * algorithms
- * Easy (78.34%)
- * Likes:    2350
- * Dislikes: 0
- * Total Accepted:    2M
- * Total Submissions: 2.6M
- * Testcase Example:  '[1,null,2,3]'
+ * 题意：给定一个二叉树的根节点 root，返回它的中序遍历。
  *
- * 给定一个二叉树的根节点 root ，返回 它的 中序 遍历 。
+ * 示例：
+ *   1. 输入：root = [1,null,2,3] | 输出：[1,3,2]
+ *   2. 输入：root = [] | 输出：[]
+ *   3. 输入：root = [1] | 输出：[1]
  *
+ * 数据范围：树中节点数目在范围 [0, 100] 内；-100 <= Node.val <= 100。
  *
- *
- * 示例 1：
- *
- *
- * 输入：root = [1,null,2,3]
- * 输出：[1,3,2]
- *
- *
- * 示例 2：
- *
- *
- * 输入：root = []
- * 输出：[]
- *
- *
- * 示例 3：
- *
- *
- * 输入：root = [1]
- * 输出：[1]
- *
- *
- *
- *
- * 提示：
- *
- *
- * 树中节点数目在范围 [0, 100] 内
- * -100 <= Node.val <= 100
- *
- *
- *
- *
- * 进阶: 递归算法很简单，你可以通过迭代算法完成吗？
- *
+ * 思路：递归进行中序 DFS，将左子树、当前节点与右子树的结果数组依次通过 insert 拼接返回。
+ * 时间复杂度：O(n^2)（最坏链状树频繁拼接） 空间复杂度：O(n)
  */
 #include <iostream>
 #include <vector>

@@ -1,46 +1,18 @@
 /*
  * @lc app=leetcode.cn id=5 lang=cpp
- *
- * [5] 最长回文子串
- *
+ * [5] 最长回文子串 (Medium)
  * https://leetcode.cn/problems/longest-palindromic-substring/description/
  *
- * algorithms
- * Medium (40.24%)
- * Likes:    7924
- * Dislikes: 0
- * Total Accepted:    2.2M
- * Total Submissions: 5.5M
- * Testcase Example:  '"babad"'
+ * 题意：给你一个字符串 s，找到 s 中最长的回文子串。
  *
- * 给你一个字符串 s，找到 s 中最长的 回文 子串。
+ * 示例：
+ *   1. 输入：s = "babad" | 输出："bab"（"aba" 同样符合题意）
+ *   2. 输入：s = "cbbd" | 输出："bb"
  *
+ * 数据范围：1 <= s.length <= 1000；s 仅由数字和英文字母组成。
  *
- *
- * 示例 1：
- *
- *
- * 输入：s = "babad"
- * 输出："bab"
- * 解释："aba" 同样是符合题意的答案。
- *
- *
- * 示例 2：
- *
- *
- * 输入：s = "cbbd"
- * 输出："bb"
- *
- *
- *
- *
- * 提示：
- *
- *
- * 1 <= s.length <= 1000
- * s 仅由数字和英文字母组成
- *
- *
+ * 思路：中心扩散法，枚举每个下标作为奇数和偶数回文中心向两侧扩展，动态记录最长合法区间。
+ * 时间复杂度：O(n^2) 空间复杂度：O(1)
  */
 #include <algorithm>
 #include <cmath>
