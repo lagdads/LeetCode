@@ -54,11 +54,12 @@ public:
     vector<int> productExceptSelf(vector<int> &nums)
     {
         int n = nums.size();
-        vector<int> pre(n, 1);
+        vector<int> pre(n, 1);// 前缀积
         for (int i = 1; i < n; i++)
         {
             pre[i] = pre[i - 1] * nums[i - 1];
         }
+        // 逆向遍历，补充前缀积中缺失的除了第i个数以外的积
         int suf = 1;
         for (int i = n - 1; i >= 0; i--)
         {

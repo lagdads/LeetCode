@@ -52,7 +52,52 @@ struct TreeNode
 class Solution {
 public:
     string minWindow(string s, string t) {
-        
+        class Solution {
+            public:
+                string minWindow(string s, string t) {
+                    if (s.size() < t.size()) return "";
+            
+                    unordered_map<char, int> need, window;
+                    for (char c : t) {
+                        need[c]++;
+                    }
+                    // 华东窗口
+                    int left = 0, right = 0;
+                    int valid = 0; // 已经满足数量要求的字符种类数
+                    int start = 0, minLen = INT_MAX;
+            
+                    while (right < s.size()) {
+                        // 1. 扩张右边界
+                        char c = s[right];
+                        right++;
+                        if (need.count(c)) {
+                            window[c]++;
+                            if (window[c] == need[c]) {
+                                valid++;
+                            }
+                        }
+            
+                        // 2. 满足覆盖条件时，收缩左边界
+                        while (valid == need.size()) {
+                            if (right - left < minLen) {
+                                start = left;
+                                minLen = right - left;
+                            }
+            
+                            char d = s[left];
+                            left++;
+                            if (need.count(d)) {
+                                if (window[d] == need[d]) {
+                                    valid--;
+                                }
+                                window[d]--;
+                            }
+                        }
+                    }
+            
+                    return minLen == INT_MAX ? "" : s.substr(start, minLen);
+                }
+            };
     }
 };
 // @lc code=end

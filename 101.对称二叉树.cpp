@@ -60,8 +60,16 @@ struct TreeNode
  */
 class Solution {
 public:
-    bool isSymmetric(TreeNode* root) {
+
+    bool check(TreeNode* right, TreeNode* left){
+        if (!right && !left) return true;
+        if (!right || !left) return false;
         
-    }
+        return right->val == left->val && check(right->right, left->left) && check(right->left,left->right);
+        
+    };
+    bool isSymmetric(TreeNode* root) {
+       return check(root->right, root->left);
+    };
 };
 // @lc code=end

@@ -49,9 +49,25 @@ struct TreeNode
 };
 // @lc code=start
 class Solution {
-public:
-    vector<vector<int>> subsets(vector<int>& nums) {
-        
-    }
-};
+    public:
+        vector<vector<int>> subsets(vector<int>& nums) {
+            if (nums.empty()) return {{}};
+    
+            vector<int> next = {nums.begin() + 1, nums.end()};
+            vector<vector<int>> ans = subsets(next);
+    
+            int n = ans.size();
+            // [1,2,3] 提供 1, 12, 13,123
+            // [2,3] 提供 2, 23
+            // [3] 提供 3
+            for (int i = 0; i < n; i++) {
+                vector<int> curr = ans[i];
+                curr.push_back(nums[0]);
+                ans.push_back(curr);
+            }
+    
+            return ans;
+        }
+    };
+
 // @lc code=end

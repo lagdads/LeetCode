@@ -51,9 +51,43 @@ struct TreeNode
 };
 // @lc code=start
 class Solution {
-public:
-    bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+    private:
+        vector<vector<int>> edges; // 所有边
+        vector<int> indeg; // 入度
+    
+    public:
+        // 利用队列进行广度优先搜索
+        bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+            edges.resize(numCourses);
+            indeg.resize(numCourses);
         
-    }
-};
+            for (const auto& info: prerequisites) {
+                edges[info[1]].push_back(info[0]);
+                ++indeg[info[0]];
+            }
+            // 广度优先搜索
+            queue<int> q;
+            for (int i = 0; i < numCourses; ++i) {
+                if (indeg[i] == 0) { // 从入度为0的开始
+                    q.push(i);
+                }
+            }
+    
+            int visited = 0;
+            while (!q.empty()) {
+                ++visited;
+                int u = q.front();
+                q.pop(); // 移除第一个
+                for (int v: edges[u]) {
+                    --indeg[v]; //去掉第一个的边
+                    if (indeg[v] == 0) {
+                        q.push(v); // 重新找到0度的
+                    }
+                }
+            }
+    
+            return visited == numCourses; // 判断是否遍历所有
+        }
+    };
+    
 // @lc code=end

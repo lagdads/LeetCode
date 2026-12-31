@@ -52,9 +52,26 @@ struct TreeNode
 };
 // @lc code=start
 class Solution {
-public:
-    int jump(vector<int>& nums) {
-        
-    }
-};
+    public:
+        int jump(vector<int>& nums) {
+            int steps = 0;
+            int n = nums.size();
+            int farthest = 0;
+            int end = 0;
+    
+            for (int i = 0; i < n - 1; i++) {
+                farthest = max(farthest, i + nums[i]);
+    
+                if (i == end) {
+                    steps++;
+                    end = farthest;
+    
+                    if (end >= n - 1)
+                        return steps;
+                }
+            }
+    
+            return steps;
+        }
+    };
 // @lc code=end

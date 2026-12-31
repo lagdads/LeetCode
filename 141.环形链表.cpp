@@ -61,7 +61,13 @@ struct TreeNode
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        
+        ListNode* slow = head; ListNode* fast = head;
+        while (true){
+            if (!fast||!fast-> next || !fast->next->next) return false;
+            fast = fast->next ->next;
+            slow = slow->next;
+            if (fast == slow) return true;
+        }
     }
 };
 // @lc code=end

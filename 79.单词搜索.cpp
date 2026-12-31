@@ -50,9 +50,47 @@ struct TreeNode
 };
 // @lc code=start
 class Solution {
+
+    bool ans = false;
+    string path{};
+    
+    void backtrack(vector<vector<char>>& board, string word, int i, int j){
+        int m = board.size();
+        int n = board[0].size();
+        if (i < 0 || i >= m || j < 0 || j >= n) return; // out of index
+        if (path.size() > word.size()) return; // out of len
+        if (path == word) {ans = true; return;} // find
+        auto curr = board[i][j];
+
+
+
+        path.push_back(curr);
+    
+        // 检查当前位和单词对应位是否相等，剪枝
+        if (path[path.size()-1] != word[path.size() -1] ) {path.pop_back(); return;}
+        
+        board[i][j]= '0';
+        backtrack(board, word, i-1,j);
+        backtrack(board, word, i+1,j);
+        backtrack(board, word, i,j-1);
+        backtrack(board, word, i,j+1);
+        path.pop_back();
+        board[i][j] = curr;
+
+    }
+
+
 public:
     bool exist(vector<vector<char>>& board, string word) {
-        
-    }
+        int m = board.size();
+        int n = board[0].size();
+        if (string {board[0][0]} == word) return true;
+        for(int i = 0; i < m; i ++){
+            for (int j = 0; j < n; j++){
+                backtrack(board,word,i,j);
+            }
+        }
+        return ans;
+    };
 };
 // @lc code=end
